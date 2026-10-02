@@ -1,0 +1,511 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Alice API",
+    "description": "无状态的 Alice 模型推理和结构化草案服务",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assistant/respond": {
+      "post": {
+        "summary": "Assistant Respond",
+        "operationId": "assistant_respond_api_v1_assistant_respond_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistantRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistantResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AssistantRequest": {
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Timezone",
+            "default": "Asia/Shanghai"
+          },
+          "client_now": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Now"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/UserPreferences"
+          },
+          "recent_messages": {
+            "items": {
+              "$ref": "#/components/schemas/RecentMessage"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Recent Messages"
+          },
+          "schedule_summary": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleSummary"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Schedule Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "AssistantRequest"
+      },
+      "AssistantResponse": {
+        "properties": {
+          "reply": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Reply"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Explanation"
+          },
+          "proposals": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/CreateScheduleProposal"
+                },
+                {
+                  "$ref": "#/components/schemas/RescheduleProposal"
+                },
+                {
+                  "$ref": "#/components/schemas/CancelProposal"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "kind",
+                "mapping": {
+                  "cancel": "#/components/schemas/CancelProposal",
+                  "create_schedule": "#/components/schemas/CreateScheduleProposal",
+                  "reschedule": "#/components/schemas/RescheduleProposal"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Proposals"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reply",
+          "confidence",
+          "explanation",
+          "provider"
+        ],
+        "title": "AssistantResponse"
+      },
+      "CancelProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "cancel",
+            "title": "Kind",
+            "default": "cancel"
+          },
+          "target_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Target Id"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target_id",
+          "rationale"
+        ],
+        "title": "CancelProposal"
+      },
+      "CreateScheduleProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "create_schedule",
+            "title": "Kind",
+            "default": "create_schedule"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End At"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 5.0,
+            "title": "Estimated Minutes"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Priority",
+            "default": "medium"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "start_at",
+          "end_at",
+          "estimated_minutes",
+          "rationale"
+        ],
+        "title": "CreateScheduleProposal"
+      },
+      "ExpressionStyle": {
+        "type": "string",
+        "enum": [
+          "minimal",
+          "rational",
+          "warm",
+          "enthusiastic"
+        ],
+        "title": "ExpressionStyle"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status",
+            "default": "ok"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "model"
+        ],
+        "title": "HealthResponse"
+      },
+      "RecentMessage": {
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ],
+            "title": "Role"
+          },
+          "content": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Content"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "RecentMessage"
+      },
+      "RescheduleProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "reschedule",
+            "title": "Kind",
+            "default": "reschedule"
+          },
+          "target_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Target Id"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End At"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target_id",
+          "start_at",
+          "end_at",
+          "rationale"
+        ],
+        "title": "RescheduleProposal"
+      },
+      "ScheduleSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End At"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planned",
+              "in_progress",
+              "completed",
+              "cancelled"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "start_at",
+          "end_at",
+          "status"
+        ],
+        "title": "ScheduleSummary"
+      },
+      "SupervisionLevel": {
+        "type": "string",
+        "enum": [
+          "gentle",
+          "standard",
+          "strict"
+        ],
+        "title": "SupervisionLevel"
+      },
+      "UserPreferences": {
+        "properties": {
+          "expression_style": {
+            "$ref": "#/components/schemas/ExpressionStyle",
+            "default": "warm"
+          },
+          "supervision_level": {
+            "$ref": "#/components/schemas/SupervisionLevel",
+            "default": "standard"
+          },
+          "emoji_enabled": {
+            "type": "boolean",
+            "title": "Emoji Enabled",
+            "default": true
+          },
+          "celebration_animation_enabled": {
+            "type": "boolean",
+            "title": "Celebration Animation Enabled",
+            "default": false
+          },
+          "celebration_sound_enabled": {
+            "type": "boolean",
+            "title": "Celebration Sound Enabled",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UserPreferences"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

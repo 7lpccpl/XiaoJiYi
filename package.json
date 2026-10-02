@@ -1,0 +1,30 @@
+{
+  "name": "alice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "本地优先、隐私友好、执行功能友好的个人 AI 助手",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=11"
+  },
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"pnpm dev:web\" \"pnpm dev:api\"",
+    "dev:web": "pnpm --filter @alice/web dev",
+    "dev:api": "uv run --directory services/api uvicorn alice_api.main:app --reload --port 8000",
+    "check": "pnpm check:web && pnpm check:api && pnpm contracts:check",
+    "check:web": "pnpm --filter @alice/web check",
+    "check:api": "uv run --directory services/api ruff check . && uv run --directory services/api mypy src",
+    "test": "pnpm test:web && pnpm test:api",
+    "test:web": "pnpm --filter @alice/web test",
+    "test:api": "uv run --directory services/api pytest",
+    "test:e2e": "pnpm --filter @alice/web test:e2e",
+    "build": "pnpm --filter @alice/web build && uv run --directory services/api python -m compileall -q src",
+    "contracts:generate": "uv run --directory services/api python scripts/export_openapi.py ../../packages/contracts/openapi.json && pnpm --filter @alice/contracts generate",
+    "contracts:check": "pnpm contracts:generate && git diff --exit-code -- packages/contracts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
