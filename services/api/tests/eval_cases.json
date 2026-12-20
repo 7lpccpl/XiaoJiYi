@@ -1,0 +1,25 @@
+[
+  {
+    "name": "ambiguous_request_asks_before_planning",
+    "message": "我想学习一下",
+    "expect_questions": true,
+    "expect_proposals": 0
+  },
+  {
+    "name": "timezone_and_duration_are_deterministic",
+    "message": "明天下午三点安排一个小时学习",
+    "timezone": "Asia/Shanghai",
+    "client_now": "2026-07-17T10:00:00+08:00",
+    "expect_hour": 15,
+    "expect_duration": 60
+  },
+  {
+    "name": "large_task_gets_three_steps",
+    "message": "明天上午九点安排三个小时写报告",
+    "timezone": "Asia/Shanghai",
+    "client_now": "2026-07-17T10:00:00+08:00",
+    "expect_warning": "超过两小时",
+    "expect_steps": 3,
+    "expect_proposal_kind": "breakdown"
+  }
+]

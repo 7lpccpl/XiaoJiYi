@@ -34,6 +34,9 @@ export interface NotificationMessage {
   title: string;
   body: string;
   actionLabel?: string;
+  blockId?: string;
+  blockStartAt?: string;
+  category?: 'upcoming' | 'missed';
 }
 
 export interface NotificationProvider {
@@ -43,4 +46,3 @@ export interface NotificationProvider {
 export interface ChannelAdapter {
   send(content: string): Promise<void>;
 }
-

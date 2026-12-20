@@ -4,8 +4,16 @@ from typing import Any
 import httpx
 from pydantic import ValidationError
 
+from alice_api.analysis_prompt import build_analysis_prompt
+from alice_api.prompts import NOTE_TITLE_PROMPT, build_system_prompt
 from alice_api.providers.base import ProviderOutputError, ProviderUnavailable
-from alice_api.schemas import AssistantRequest, ModelOutput
+from alice_api.schemas import (
+    AnalysisOutput,
+    AnalysisRequest,
+    AssistantRequest,
+    ModelOutput,
+    NoteTitleOutput,
+)
 
 
 class OllamaModelProvider:
@@ -22,7 +30,7 @@ class OllamaModelProvider:
             "stream": False,
             "format": ModelOutput.model_json_schema(),
             "messages": [
-                {"role": "system", "content": self._system_prompt(request)},
+                {"role": "system", "content": build_system_prompt(request)},
                 *[message.model_dump() for message in request.recent_messages],
                 {"role": "user", "content": request.message},
             ],
@@ -43,15 +51,74 @@ class OllamaModelProvider:
         except (KeyError, TypeError, json.JSONDecodeError, ValidationError) as exc:
             raise ProviderOutputError("Ollama 返回内容未通过 Alice 结构校验。") from exc
 
-    @staticmethod
-    def _system_prompt(request: AssistantRequest) -> str:
-        schedules = [item.model_dump(mode="json") for item in request.schedule_summary]
-        return (
-            "你是 Alice，一个克制、可信的个人执行助手。只根据用户提供的信息回复。"
-            "日程写操作只能作为 proposals 草案返回，绝不能声称已经执行。"
-            "不确定时应澄清，不能编造日程或统计数字。"
-            f"用户时区：{request.timezone}。表达风格：{request.preferences.expression_style.value}。"
-            f"监督强度：{request.preferences.supervision_level.value}。"
-            f"当前最小日程摘要：{json.dumps(schedules, ensure_ascii=False)}"
-        )
+    async def text(self, system: str, messages: list[dict[str, str]]) -> str:
+        payload = {
+            "model": self.model_name,
+            "stream": False,
+            "messages": [{"role": "system", "content": system}, *messages],
+        }
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+                response = await client.post(f"{self.base_url}/api/chat", json=payload)
+                response.raise_for_status()
+            content = response.json()["message"]["content"]
+            if not isinstance(content, str) or not content.strip() or len(content) > 16000:
+                raise ValueError("empty or overlong text")
+            return content.strip()
+        except httpx.HTTPError as exc:
+            raise ProviderUnavailable("Ollama 暂时不可用，请检查服务和模型。") from exc
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ProviderOutputError("模型没有返回可用文字，请重试。") from exc
 
+    async def analyze(self, request: AnalysisRequest) -> AnalysisOutput:
+        payload = {
+            "model": self.model_name,
+            "stream": False,
+            "format": AnalysisOutput.model_json_schema(),
+            "messages": [
+                {"role": "system", "content": build_analysis_prompt(request)},
+                *[message.model_dump() for message in request.recent_messages],
+                {"role": "user", "content": request.message},
+            ],
+            "options": {"temperature": 0},
+        }
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+                response = await client.post(f"{self.base_url}/api/chat", json=payload)
+                response.raise_for_status()
+        except httpx.HTTPError as exc:
+            raise ProviderUnavailable("Ollama 暂时不可用，请检查服务和模型配置。") from exc
+        try:
+            content = response.json()["message"]["content"]
+            return AnalysisOutput.model_validate(json.loads(content))
+        except (KeyError, TypeError, ValueError, ValidationError) as exc:
+            raise ProviderOutputError("Ollama 分析内容未通过 Alice 结构校验。") from exc
+
+    async def suggest_note_title(self, content: str, prompt: str | None = None) -> str:
+        payload = {
+            "model": self.model_name,
+            "stream": False,
+            "format": NoteTitleOutput.model_json_schema(),
+            "messages": [
+                {
+                    "role": "system",
+                    "content": prompt or NOTE_TITLE_PROMPT,
+                },
+                {"role": "user", "content": content},
+            ],
+            "options": {"temperature": 0},
+        }
+        try:
+            async with httpx.AsyncClient(timeout=self.timeout_seconds) as client:
+                response = await client.post(f"{self.base_url}/api/chat", json=payload)
+                response.raise_for_status()
+            decoded = json.loads(response.json()["message"]["content"])
+            return NoteTitleOutput.model_validate(decoded).title
+        except (
+            httpx.HTTPError,
+            KeyError,
+            TypeError,
+            json.JSONDecodeError,
+            ValidationError,
+        ) as exc:
+            raise ProviderUnavailable("无法让 Ollama 为便签命名，请检查服务和模型配置。") from exc

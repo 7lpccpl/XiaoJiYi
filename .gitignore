@@ -1,11 +1,14 @@
 node_modules/
+.tools/
 .pnpm-store/
 dist/
 coverage/
 playwright-report/
 test-results/
+test-results-mobile/
 .vite/
 .cache/
+.uv-cache/
 .env
 .env.*
 !.env.example
@@ -18,4 +21,6 @@ __pycache__/
 *.egg-info/
 .DS_Store
 Thumbs.db
-
+.alice-data/
+.tmp-account-tests-*/
+.pytest-tmp/

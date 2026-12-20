@@ -1,11 +1,498 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Alice API",
-    "description": "无状态的 Alice 模型推理和结构化草案服务",
-    "version": "0.1.0"
+    "title": "小记忆 API",
+    "description": "小记忆模型推理、私有账号与同步服务",
+    "version": "0.2.0"
   },
   "paths": {
+    "/api/v1/account/register": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Register",
+        "operationId": "register_api_v1_account_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Register Api V1 Account Register Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/login": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Login",
+        "operationId": "login_api_v1_account_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Login Api V1 Account Login Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/me": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_v1_account_me_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Me Api V1 Account Me Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/logout": {
+      "post": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Logout",
+        "operationId": "logout_api_v1_account_logout_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Logout Api V1 Account Logout Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/devices": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Devices",
+        "operationId": "devices_api_v1_account_devices_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Devices Api V1 Account Devices Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/devices/{session_id}": {
+      "delete": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Revoke Device",
+        "operationId": "revoke_device_api_v1_account_devices__session_id__delete",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Revoke Device Api V1 Account Devices  Session Id  Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/account/snapshot": {
+      "get": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Snapshot",
+        "operationId": "snapshot_api_v1_account_snapshot_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Snapshot Api V1 Account Snapshot Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Write Snapshot",
+        "operationId": "write_snapshot_api_v1_account_snapshot_put",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotWrite"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "title": "Response Write Snapshot Api V1 Account Snapshot Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/lan-sync/snapshot": {
+      "get": {
+        "tags": [
+          "lan-sync"
+        ],
+        "summary": "Get Snapshot",
+        "operationId": "get_snapshot_api_v1_lan_sync_snapshot_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Get Snapshot Api V1 Lan Sync Snapshot Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "lan-sync"
+        ],
+        "summary": "Put Snapshot",
+        "operationId": "put_snapshot_api_v1_lan_sync_snapshot_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SnapshotWrite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "integer"
+                  },
+                  "type": "object",
+                  "title": "Response Put Snapshot Api V1 Lan Sync Snapshot Put"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/health": {
       "get": {
         "summary": "Health",
@@ -24,19 +511,263 @@
         }
       }
     },
+    "/api/v1/settings": {
+      "get": {
+        "summary": "Settings Info",
+        "description": "Expose provider capabilities without persisting or returning user data.",
+        "operationId": "settings_info_api_v1_settings_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/developer/info": {
+      "get": {
+        "summary": "Developer Info",
+        "operationId": "developer_info_api_v1_developer_info_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeveloperInfoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/relay/models": {
+      "post": {
+        "summary": "Relay Models",
+        "description": "Proxy a compatible model-list request without retaining its credential.",
+        "operationId": "relay_models_api_v1_relay_models_post",
+        "parameters": [
+          {
+            "name": "X-Alice-Relay-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Alice-Relay-Key"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelayModelsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelayModelsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notes/suggest-title": {
+      "post": {
+        "summary": "Suggest Note Title",
+        "operationId": "suggest_note_title_api_v1_notes_suggest_title_post",
+        "parameters": [
+          {
+            "name": "X-Alice-Relay-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Alice-Relay-Key"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteTitleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoteTitleResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/assistant/respond": {
       "post": {
         "summary": "Assistant Respond",
         "operationId": "assistant_respond_api_v1_assistant_respond_post",
+        "parameters": [
+          {
+            "name": "X-Alice-Relay-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Alice-Relay-Key"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/AssistantRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -61,10 +792,524 @@
           }
         }
       }
+    },
+    "/api/v1/conversation/respond": {
+      "post": {
+        "summary": "Conversation Respond",
+        "operationId": "conversation_respond_api_v1_conversation_respond_post",
+        "parameters": [
+          {
+            "name": "X-Alice-Relay-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Alice-Relay-Key"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConversationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversationResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analysis/respond": {
+      "post": {
+        "summary": "Analysis Respond",
+        "operationId": "analysis_respond_api_v1_analysis_respond_post",
+        "parameters": [
+          {
+            "name": "X-Alice-Relay-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Alice-Relay-Key"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnalysisRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AdjustScheduleProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "adjust_schedule",
+            "title": "Kind",
+            "default": "adjust_schedule"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End At"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 5.0,
+            "title": "Estimated Minutes"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Priority",
+            "default": "high"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleMove"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "start_at",
+          "end_at",
+          "estimated_minutes",
+          "rationale",
+          "moves"
+        ],
+        "title": "AdjustScheduleProposal"
+      },
+      "AnalysisRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "chat"
+            ],
+            "title": "Mode"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Timezone",
+            "default": "Asia/Shanghai"
+          },
+          "client_now": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Client Now"
+          },
+          "tasks": {
+            "items": {
+              "$ref": "#/components/schemas/AnalysisTask"
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Tasks"
+          },
+          "recent_messages": {
+            "items": {
+              "$ref": "#/components/schemas/RecentMessage"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Recent Messages"
+          },
+          "model_provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelProviderId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "relay_base_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relay Base Url"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/UserPreferences"
+          },
+          "prompt_overrides": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromptOverrides"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "message",
+          "client_now"
+        ],
+        "title": "AnalysisRequest"
+      },
+      "AnalysisResponse": {
+        "properties": {
+          "headline": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Headline"
+          },
+          "evidence": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Evidence"
+          },
+          "suggestion": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Suggestion"
+          },
+          "reply": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Reply"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "headline",
+          "suggestion",
+          "reply",
+          "provider"
+        ],
+        "title": "AnalysisResponse"
+      },
+      "AnalysisTask": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "missed"
+            ],
+            "title": "Status"
+          },
+          "scheduled_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled At"
+          },
+          "scheduled_end_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scheduled End At"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "estimated_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Minutes"
+          },
+          "actual_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual Minutes"
+          },
+          "start_delay_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1440.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Delay Minutes"
+          },
+          "start_offset_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10080.0,
+                "minimum": -10080.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Offset Minutes"
+          },
+          "completion_offset_minutes": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10080.0,
+                "minimum": -10080.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Offset Minutes"
+          },
+          "postponed_count": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Postponed Count",
+            "default": 0
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "status"
+        ],
+        "title": "AnalysisTask"
+      },
       "AssistantRequest": {
         "properties": {
           "message": {
@@ -92,6 +1337,16 @@
             ],
             "title": "Client Now"
           },
+          "calendar_context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CalendarContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "preferences": {
             "$ref": "#/components/schemas/UserPreferences"
           },
@@ -110,6 +1365,59 @@
             "type": "array",
             "maxItems": 20,
             "title": "Schedule Summary"
+          },
+          "recent_history": {
+            "items": {
+              "$ref": "#/components/schemas/HistorySummary"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Recent History"
+          },
+          "model_provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelProviderId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "relay_base_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relay Base Url"
+          },
+          "prompt_overrides": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromptOverrides"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -150,20 +1458,60 @@
                 },
                 {
                   "$ref": "#/components/schemas/CancelProposal"
+                },
+                {
+                  "$ref": "#/components/schemas/BreakdownProposal"
+                },
+                {
+                  "$ref": "#/components/schemas/AdjustScheduleProposal"
+                },
+                {
+                  "$ref": "#/components/schemas/ShiftGroupProposal"
+                },
+                {
+                  "$ref": "#/components/schemas/RecurrenceProposal"
                 }
               ],
               "discriminator": {
                 "propertyName": "kind",
                 "mapping": {
+                  "adjust_schedule": "#/components/schemas/AdjustScheduleProposal",
+                  "breakdown": "#/components/schemas/BreakdownProposal",
                   "cancel": "#/components/schemas/CancelProposal",
                   "create_schedule": "#/components/schemas/CreateScheduleProposal",
-                  "reschedule": "#/components/schemas/RescheduleProposal"
+                  "recurrence": "#/components/schemas/RecurrenceProposal",
+                  "reschedule": "#/components/schemas/RescheduleProposal",
+                  "shift_group": "#/components/schemas/ShiftGroupProposal"
                 }
               }
             },
             "type": "array",
             "maxItems": 5,
             "title": "Proposals"
+          },
+          "follow_up_questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Follow Up Questions"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Warnings"
+          },
+          "suggested_steps": {
+            "items": {
+              "$ref": "#/components/schemas/TaskStep"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Suggested Steps"
           },
           "provider": {
             "type": "string",
@@ -179,6 +1527,126 @@
           "provider"
         ],
         "title": "AssistantResponse"
+      },
+      "BreakdownProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "breakdown",
+            "title": "Kind",
+            "default": "breakdown"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Priority",
+            "default": "medium"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/TaskStep"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 2,
+            "title": "Steps"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "start_at",
+          "steps",
+          "rationale"
+        ],
+        "title": "BreakdownProposal"
+      },
+      "CalendarContext": {
+        "properties": {
+          "current_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Current Date"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 2000.0,
+            "title": "Year"
+          },
+          "month": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Month"
+          },
+          "day": {
+            "type": "integer",
+            "maximum": 31.0,
+            "minimum": 1.0,
+            "title": "Day"
+          },
+          "weekday": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Weekday",
+            "description": "0 is Sunday, 6 is Saturday"
+          },
+          "current_time": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$",
+            "title": "Current Time"
+          },
+          "hour": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Hour"
+          },
+          "minute": {
+            "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
+            "title": "Minute"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "current_date",
+          "year",
+          "month",
+          "day",
+          "weekday",
+          "current_time",
+          "hour",
+          "minute"
+        ],
+        "title": "CalendarContext",
+        "description": "Client-computed current local date and minute facts supplied to the model."
       },
       "CancelProposal": {
         "properties": {
@@ -208,6 +1676,145 @@
           "rationale"
         ],
         "title": "CancelProposal"
+      },
+      "ConversationRequest": {
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "chat",
+              "diary",
+              "memory"
+            ],
+            "title": "Purpose",
+            "default": "chat"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "client_now": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Client Now"
+          },
+          "timezone": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Timezone",
+            "default": "Asia/Shanghai"
+          },
+          "day_context": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Day Context"
+          },
+          "recent_messages": {
+            "items": {
+              "$ref": "#/components/schemas/RecentMessage"
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Recent Messages"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/UserPreferences"
+          },
+          "prompt_overrides": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromptOverrides"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "memory_summary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memory Summary"
+          },
+          "model_provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelProviderId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "relay_base_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relay Base Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "message",
+          "day",
+          "client_now"
+        ],
+        "title": "ConversationRequest"
+      },
+      "ConversationResponse": {
+        "properties": {
+          "reply": {
+            "type": "string",
+            "maxLength": 16000,
+            "minLength": 1,
+            "title": "Reply"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "reply",
+          "provider"
+        ],
+        "title": "ConversationResponse"
       },
       "CreateScheduleProposal": {
         "properties": {
@@ -267,6 +1874,124 @@
         ],
         "title": "CreateScheduleProposal"
       },
+      "Credentials": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 3,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          },
+          "device_name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Device Name",
+            "default": "小记忆设备"
+          },
+          "client": {
+            "type": "string",
+            "enum": [
+              "web",
+              "android"
+            ],
+            "title": "Client",
+            "default": "web"
+          },
+          "invite": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invite"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Credentials"
+      },
+      "DeveloperInfoResponse": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "base_system_prompt": {
+            "type": "string",
+            "title": "Base System Prompt"
+          },
+          "persona_prompts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Persona Prompts"
+          },
+          "expression_style_prompts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Expression Style Prompts"
+          },
+          "supervision_prompts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Supervision Prompts"
+          },
+          "output_rules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Output Rules"
+          },
+          "note_title_prompt": {
+            "type": "string",
+            "title": "Note Title Prompt"
+          },
+          "request_context_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Request Context Fields"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "base_system_prompt",
+          "persona_prompts",
+          "expression_style_prompts",
+          "supervision_prompts",
+          "output_rules",
+          "note_title_prompt",
+          "request_context_fields"
+        ],
+        "title": "DeveloperInfoResponse"
+      },
       "ExpressionStyle": {
         "type": "string",
         "enum": [
@@ -305,15 +2030,225 @@
           "model": {
             "type": "string",
             "title": "Model"
+          },
+          "source_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Source Revision"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "required": [
           "provider",
-          "model"
+          "model",
+          "source_revision"
         ],
         "title": "HealthResponse"
+      },
+      "HistorySummary": {
+        "properties": {
+          "task_title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Task Title"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "Estimated Minutes"
+          },
+          "actual_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Actual Minutes"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Completed At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "task_title",
+          "estimated_minutes",
+          "actual_minutes",
+          "completed_at"
+        ],
+        "title": "HistorySummary"
+      },
+      "ModelProviderId": {
+        "type": "string",
+        "enum": [
+          "mock",
+          "ollama",
+          "openai_compatible"
+        ],
+        "title": "ModelProviderId"
+      },
+      "NoteTitleRequest": {
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Content"
+          },
+          "model_provider": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelProviderId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "relay_base_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relay Base Url"
+          },
+          "prompt_overrides": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PromptOverrides"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "NoteTitleRequest"
+      },
+      "NoteTitleResponse": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "provider"
+        ],
+        "title": "NoteTitleResponse"
+      },
+      "PersonaId": {
+        "type": "string",
+        "enum": [
+          "alice",
+          "whale_girl"
+        ],
+        "title": "PersonaId"
+      },
+      "PromptOverrides": {
+        "properties": {
+          "base_system_prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 8000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base System Prompt"
+          },
+          "persona_prompts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Persona Prompts"
+          },
+          "expression_style_prompts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Expression Style Prompts"
+          },
+          "supervision_prompts": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Supervision Prompts"
+          },
+          "output_rules": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Output Rules"
+          },
+          "note_title_prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note Title Prompt"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PromptOverrides"
       },
       "RecentMessage": {
         "properties": {
@@ -339,6 +2274,196 @@
           "content"
         ],
         "title": "RecentMessage"
+      },
+      "RecurrencePeriodDraft": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Date"
+          },
+          "rules": {
+            "items": {
+              "$ref": "#/components/schemas/RecurrenceRuleDraft"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "minItems": 1,
+            "title": "Rules"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "start_date",
+          "rules"
+        ],
+        "title": "RecurrencePeriodDraft"
+      },
+      "RecurrenceProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "recurrence",
+            "title": "Kind",
+            "default": "recurrence"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "periods": {
+            "items": {
+              "$ref": "#/components/schemas/RecurrencePeriodDraft"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 1,
+            "title": "Periods"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "periods",
+          "rationale"
+        ],
+        "title": "RecurrenceProposal"
+      },
+      "RecurrenceRuleDraft": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "frequency": {
+            "type": "string",
+            "enum": [
+              "daily",
+              "weekly",
+              "interval",
+              "monthly"
+            ],
+            "title": "Frequency"
+          },
+          "interval": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Interval",
+            "default": 1
+          },
+          "weekdays": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "title": "Weekdays"
+          },
+          "month_days": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 31,
+            "title": "Month Days"
+          },
+          "start_time": {
+            "type": "string",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Start Time"
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 5.0,
+            "title": "Duration Minutes"
+          },
+          "time_source": {
+            "type": "string",
+            "enum": [
+              "user",
+              "suggested"
+            ],
+            "title": "Time Source",
+            "default": "suggested"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "frequency",
+          "start_time",
+          "duration_minutes"
+        ],
+        "title": "RecurrenceRuleDraft"
+      },
+      "RelayModelsRequest": {
+        "properties": {
+          "relay_base_url": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 8,
+            "title": "Relay Base Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "relay_base_url"
+        ],
+        "title": "RelayModelsRequest",
+        "description": "Connection details supplied for one model-list lookup and never persisted."
+      },
+      "RelayModelsResponse": {
+        "properties": {
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 200,
+            "title": "Models"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "models"
+        ],
+        "title": "RelayModelsResponse"
       },
       "RescheduleProposal": {
         "properties": {
@@ -381,6 +2506,58 @@
         ],
         "title": "RescheduleProposal"
       },
+      "ScheduleMove": {
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Block Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "from_start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "From Start At"
+          },
+          "from_end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "From End At"
+          },
+          "start_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start At"
+          },
+          "end_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "block_id",
+          "from_start_at",
+          "from_end_at",
+          "start_at",
+          "end_at"
+        ],
+        "title": "ScheduleMove"
+      },
       "ScheduleSummary": {
         "properties": {
           "id": {
@@ -411,7 +2588,8 @@
               "planned",
               "in_progress",
               "completed",
-              "cancelled"
+              "cancelled",
+              "missed"
             ],
             "title": "Status"
           }
@@ -427,6 +2605,124 @@
         ],
         "title": "ScheduleSummary"
       },
+      "SettingsResponse": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "stateless": {
+            "type": "boolean",
+            "title": "Stateless",
+            "default": false
+          },
+          "capabilities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Capabilities"
+          },
+          "model_timeout_seconds": {
+            "type": "number",
+            "maximum": 300.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Model Timeout Seconds"
+          },
+          "available_providers": {
+            "items": {
+              "$ref": "#/components/schemas/ModelProviderId"
+            },
+            "type": "array",
+            "title": "Available Providers"
+          },
+          "available_models": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Available Models"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "capabilities",
+          "model_timeout_seconds",
+          "available_providers",
+          "available_models"
+        ],
+        "title": "SettingsResponse",
+        "description": "Runtime capabilities; account snapshots are stored on the private server."
+      },
+      "ShiftGroupProposal": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "shift_group",
+            "title": "Kind",
+            "default": "shift_group"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Rationale"
+          },
+          "moves": {
+            "items": {
+              "$ref": "#/components/schemas/ScheduleMove"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "minItems": 1,
+            "title": "Moves"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "rationale",
+          "moves"
+        ],
+        "title": "ShiftGroupProposal"
+      },
+      "SnapshotWrite": {
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Expected Revision"
+          },
+          "backup": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Backup"
+          }
+        },
+        "type": "object",
+        "required": [
+          "expected_revision",
+          "backup"
+        ],
+        "title": "SnapshotWrite"
+      },
       "SupervisionLevel": {
         "type": "string",
         "enum": [
@@ -436,8 +2732,35 @@
         ],
         "title": "SupervisionLevel"
       },
+      "TaskStep": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "estimated_minutes": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 5.0,
+            "title": "Estimated Minutes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "estimated_minutes"
+        ],
+        "title": "TaskStep"
+      },
       "UserPreferences": {
         "properties": {
+          "persona_id": {
+            "$ref": "#/components/schemas/PersonaId",
+            "default": "alice"
+          },
           "expression_style": {
             "$ref": "#/components/schemas/ExpressionStyle",
             "default": "warm"

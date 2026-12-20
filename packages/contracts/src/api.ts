@@ -4,6 +4,144 @@
  */
 
 export interface paths {
+    "/api/v1/account/register": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Register */
+        post: operations["register_api_v1_account_register_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Login */
+        post: operations["login_api_v1_account_login_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_api_v1_account_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Logout */
+        post: operations["logout_api_v1_account_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Devices */
+        get: operations["devices_api_v1_account_devices_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/devices/{session_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke Device */
+        delete: operations["revoke_device_api_v1_account_devices__session_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/account/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Snapshot */
+        get: operations["snapshot_api_v1_account_snapshot_get"];
+        /** Write Snapshot */
+        put: operations["write_snapshot_api_v1_account_snapshot_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/lan-sync/snapshot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Snapshot */
+        get: operations["get_snapshot_api_v1_lan_sync_snapshot_get"];
+        /** Put Snapshot */
+        put: operations["put_snapshot_api_v1_lan_sync_snapshot_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -15,6 +153,80 @@ export interface paths {
         get: operations["health_api_v1_health_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Settings Info
+         * @description Expose provider capabilities without persisting or returning user data.
+         */
+        get: operations["settings_info_api_v1_settings_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/developer/info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Developer Info */
+        get: operations["developer_info_api_v1_developer_info_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/relay/models": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Relay Models
+         * @description Proxy a compatible model-list request without retaining its credential.
+         */
+        post: operations["relay_models_api_v1_relay_models_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notes/suggest-title": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Suggest Note Title */
+        post: operations["suggest_note_title_api_v1_notes_suggest_title_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -38,10 +250,155 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/conversation/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Conversation Respond */
+        post: operations["conversation_respond_api_v1_conversation_respond_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analysis/respond": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Analysis Respond */
+        post: operations["analysis_respond_api_v1_analysis_respond_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AdjustScheduleProposal */
+        AdjustScheduleProposal: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "adjust_schedule";
+            /** Title */
+            title: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+            /** Estimated Minutes */
+            estimated_minutes: number;
+            /**
+             * Priority
+             * @default high
+             * @enum {string}
+             */
+            priority: "low" | "medium" | "high";
+            /** Rationale */
+            rationale: string;
+            /** Moves */
+            moves: components["schemas"]["ScheduleMove"][];
+        };
+        /** AnalysisRequest */
+        AnalysisRequest: {
+            /**
+             * Mode
+             * @enum {string}
+             */
+            mode: "summary" | "chat";
+            /** Message */
+            message: string;
+            /**
+             * Timezone
+             * @default Asia/Shanghai
+             */
+            timezone: string;
+            /**
+             * Client Now
+             * Format: date-time
+             */
+            client_now: string;
+            /** Tasks */
+            tasks?: components["schemas"]["AnalysisTask"][];
+            /** Recent Messages */
+            recent_messages?: components["schemas"]["RecentMessage"][];
+            model_provider?: components["schemas"]["ModelProviderId"] | null;
+            /** Model */
+            model?: string | null;
+            /** Relay Base Url */
+            relay_base_url?: string | null;
+            preferences?: components["schemas"]["UserPreferences"];
+            prompt_overrides?: components["schemas"]["PromptOverrides"] | null;
+        };
+        /** AnalysisResponse */
+        AnalysisResponse: {
+            /** Headline */
+            headline: string;
+            /** Evidence */
+            evidence?: string[];
+            /** Suggestion */
+            suggestion: string;
+            /** Reply */
+            reply: string;
+            /** Provider */
+            provider: string;
+        };
+        /** AnalysisTask */
+        AnalysisTask: {
+            /** Title */
+            title: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "completed" | "missed";
+            /** Scheduled At */
+            scheduled_at?: string | null;
+            /** Scheduled End At */
+            scheduled_end_at?: string | null;
+            /** Started At */
+            started_at?: string | null;
+            /** Completed At */
+            completed_at?: string | null;
+            /** Estimated Minutes */
+            estimated_minutes?: number | null;
+            /** Actual Minutes */
+            actual_minutes?: number | null;
+            /** Start Delay Minutes */
+            start_delay_minutes?: number | null;
+            /** Start Offset Minutes */
+            start_offset_minutes?: number | null;
+            /** Completion Offset Minutes */
+            completion_offset_minutes?: number | null;
+            /**
+             * Postponed Count
+             * @default 0
+             */
+            postponed_count: number;
+            /** Note */
+            note?: string | null;
+        };
         /** AssistantRequest */
         AssistantRequest: {
             /** Message */
@@ -53,11 +410,20 @@ export interface components {
             timezone: string;
             /** Client Now */
             client_now?: string | null;
+            calendar_context?: components["schemas"]["CalendarContext"] | null;
             preferences?: components["schemas"]["UserPreferences"];
             /** Recent Messages */
             recent_messages?: components["schemas"]["RecentMessage"][];
             /** Schedule Summary */
             schedule_summary?: components["schemas"]["ScheduleSummary"][];
+            /** Recent History */
+            recent_history?: components["schemas"]["HistorySummary"][];
+            model_provider?: components["schemas"]["ModelProviderId"] | null;
+            /** Model */
+            model?: string | null;
+            /** Relay Base Url */
+            relay_base_url?: string | null;
+            prompt_overrides?: components["schemas"]["PromptOverrides"] | null;
         };
         /** AssistantResponse */
         AssistantResponse: {
@@ -68,9 +434,68 @@ export interface components {
             /** Explanation */
             explanation: string;
             /** Proposals */
-            proposals?: (components["schemas"]["CreateScheduleProposal"] | components["schemas"]["RescheduleProposal"] | components["schemas"]["CancelProposal"])[];
+            proposals?: (components["schemas"]["CreateScheduleProposal"] | components["schemas"]["RescheduleProposal"] | components["schemas"]["CancelProposal"] | components["schemas"]["BreakdownProposal"] | components["schemas"]["AdjustScheduleProposal"] | components["schemas"]["ShiftGroupProposal"] | components["schemas"]["RecurrenceProposal"])[];
+            /** Follow Up Questions */
+            follow_up_questions?: string[];
+            /** Warnings */
+            warnings?: string[];
+            /** Suggested Steps */
+            suggested_steps?: components["schemas"]["TaskStep"][];
             /** Provider */
             provider: string;
+        };
+        /** BreakdownProposal */
+        BreakdownProposal: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "breakdown";
+            /** Title */
+            title: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * Priority
+             * @default medium
+             * @enum {string}
+             */
+            priority: "low" | "medium" | "high";
+            /** Steps */
+            steps: components["schemas"]["TaskStep"][];
+            /** Rationale */
+            rationale: string;
+        };
+        /**
+         * CalendarContext
+         * @description Client-computed current local date and minute facts supplied to the model.
+         */
+        CalendarContext: {
+            /**
+             * Current Date
+             * Format: date
+             */
+            current_date: string;
+            /** Year */
+            year: number;
+            /** Month */
+            month: number;
+            /** Day */
+            day: number;
+            /**
+             * Weekday
+             * @description 0 is Sunday, 6 is Saturday
+             */
+            weekday: number;
+            /** Current Time */
+            current_time: string;
+            /** Hour */
+            hour: number;
+            /** Minute */
+            minute: number;
         };
         /** CancelProposal */
         CancelProposal: {
@@ -83,6 +508,54 @@ export interface components {
             target_id: string;
             /** Rationale */
             rationale: string;
+        };
+        /** ConversationRequest */
+        ConversationRequest: {
+            /**
+             * Purpose
+             * @default chat
+             * @enum {string}
+             */
+            purpose: "chat" | "diary" | "memory";
+            /** Message */
+            message: string;
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * Client Now
+             * Format: date-time
+             */
+            client_now: string;
+            /**
+             * Timezone
+             * @default Asia/Shanghai
+             */
+            timezone: string;
+            /** Day Context */
+            day_context?: {
+                [key: string]: unknown;
+            };
+            /** Recent Messages */
+            recent_messages?: components["schemas"]["RecentMessage"][];
+            preferences?: components["schemas"]["UserPreferences"];
+            prompt_overrides?: components["schemas"]["PromptOverrides"] | null;
+            /** Memory Summary */
+            memory_summary?: string | null;
+            model_provider?: components["schemas"]["ModelProviderId"] | null;
+            /** Model */
+            model?: string | null;
+            /** Relay Base Url */
+            relay_base_url?: string | null;
+        };
+        /** ConversationResponse */
+        ConversationResponse: {
+            /** Reply */
+            reply: string;
+            /** Provider */
+            provider: string;
         };
         /** CreateScheduleProposal */
         CreateScheduleProposal: {
@@ -114,6 +587,53 @@ export interface components {
             /** Rationale */
             rationale: string;
         };
+        /** Credentials */
+        Credentials: {
+            /** Username */
+            username: string;
+            /** Password */
+            password: string;
+            /**
+             * Device Name
+             * @default Alice 设备
+             */
+            device_name: string;
+            /**
+             * Client
+             * @default web
+             * @enum {string}
+             */
+            client: "web" | "android";
+            /** Invite */
+            invite?: string | null;
+        };
+        /** DeveloperInfoResponse */
+        DeveloperInfoResponse: {
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+            /** Base System Prompt */
+            base_system_prompt: string;
+            /** Persona Prompts */
+            persona_prompts: {
+                [key: string]: string;
+            };
+            /** Expression Style Prompts */
+            expression_style_prompts: {
+                [key: string]: string;
+            };
+            /** Supervision Prompts */
+            supervision_prompts: {
+                [key: string]: string;
+            };
+            /** Output Rules */
+            output_rules: string[];
+            /** Note Title Prompt */
+            note_title_prompt: string;
+            /** Request Context Fields */
+            request_context_fields: string[];
+        };
         /**
          * ExpressionStyle
          * @enum {string}
@@ -136,6 +656,71 @@ export interface components {
             provider: string;
             /** Model */
             model: string;
+            /** Source Revision */
+            source_revision: string;
+        };
+        /** HistorySummary */
+        HistorySummary: {
+            /** Task Title */
+            task_title: string;
+            /** Estimated Minutes */
+            estimated_minutes: number;
+            /** Actual Minutes */
+            actual_minutes: number;
+            /**
+             * Completed At
+             * Format: date-time
+             */
+            completed_at: string;
+        };
+        /**
+         * ModelProviderId
+         * @enum {string}
+         */
+        ModelProviderId: "mock" | "ollama" | "openai_compatible";
+        /** NoteTitleRequest */
+        NoteTitleRequest: {
+            /** Content */
+            content: string;
+            model_provider?: components["schemas"]["ModelProviderId"] | null;
+            /** Model */
+            model?: string | null;
+            /** Relay Base Url */
+            relay_base_url?: string | null;
+            prompt_overrides?: components["schemas"]["PromptOverrides"] | null;
+        };
+        /** NoteTitleResponse */
+        NoteTitleResponse: {
+            /** Title */
+            title: string;
+            /** Provider */
+            provider: string;
+        };
+        /**
+         * PersonaId
+         * @enum {string}
+         */
+        PersonaId: "alice" | "whale_girl";
+        /** PromptOverrides */
+        PromptOverrides: {
+            /** Base System Prompt */
+            base_system_prompt?: string | null;
+            /** Persona Prompts */
+            persona_prompts?: {
+                [key: string]: string;
+            };
+            /** Expression Style Prompts */
+            expression_style_prompts?: {
+                [key: string]: string;
+            };
+            /** Supervision Prompts */
+            supervision_prompts?: {
+                [key: string]: string;
+            };
+            /** Output Rules */
+            output_rules?: string[] | null;
+            /** Note Title Prompt */
+            note_title_prompt?: string | null;
         };
         /** RecentMessage */
         RecentMessage: {
@@ -146,6 +731,76 @@ export interface components {
             role: "user" | "assistant";
             /** Content */
             content: string;
+        };
+        /** RecurrencePeriodDraft */
+        RecurrencePeriodDraft: {
+            /** Name */
+            name: string;
+            /**
+             * Start Date
+             * Format: date
+             */
+            start_date: string;
+            /** End Date */
+            end_date?: string | null;
+            /** Rules */
+            rules: components["schemas"]["RecurrenceRuleDraft"][];
+        };
+        /** RecurrenceProposal */
+        RecurrenceProposal: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "recurrence";
+            /** Title */
+            title: string;
+            /** Periods */
+            periods: components["schemas"]["RecurrencePeriodDraft"][];
+            /** Rationale */
+            rationale: string;
+        };
+        /** RecurrenceRuleDraft */
+        RecurrenceRuleDraft: {
+            /** Title */
+            title: string;
+            /**
+             * Frequency
+             * @enum {string}
+             */
+            frequency: "daily" | "weekly" | "interval" | "monthly";
+            /**
+             * Interval
+             * @default 1
+             */
+            interval: number;
+            /** Weekdays */
+            weekdays?: number[];
+            /** Month Days */
+            month_days?: number[];
+            /** Start Time */
+            start_time: string;
+            /** Duration Minutes */
+            duration_minutes: number;
+            /**
+             * Time Source
+             * @default suggested
+             * @enum {string}
+             */
+            time_source: "user" | "suggested";
+        };
+        /**
+         * RelayModelsRequest
+         * @description Connection details supplied for one model-list lookup and never persisted.
+         */
+        RelayModelsRequest: {
+            /** Relay Base Url */
+            relay_base_url: string;
+        };
+        /** RelayModelsResponse */
+        RelayModelsResponse: {
+            /** Models */
+            models: string[];
         };
         /** RescheduleProposal */
         RescheduleProposal: {
@@ -169,6 +824,33 @@ export interface components {
             /** Rationale */
             rationale: string;
         };
+        /** ScheduleMove */
+        ScheduleMove: {
+            /** Block Id */
+            block_id: string;
+            /** Title */
+            title?: string | null;
+            /**
+             * From Start At
+             * Format: date-time
+             */
+            from_start_at: string;
+            /**
+             * From End At
+             * Format: date-time
+             */
+            from_end_at: string;
+            /**
+             * Start At
+             * Format: date-time
+             */
+            start_at: string;
+            /**
+             * End At
+             * Format: date-time
+             */
+            end_at: string;
+        };
         /** ScheduleSummary */
         ScheduleSummary: {
             /** Id */
@@ -189,15 +871,72 @@ export interface components {
              * Status
              * @enum {string}
              */
-            status: "planned" | "in_progress" | "completed" | "cancelled";
+            status: "planned" | "in_progress" | "completed" | "cancelled" | "missed";
+        };
+        /**
+         * SettingsResponse
+         * @description Runtime capabilities; account snapshots are stored on the private server.
+         */
+        SettingsResponse: {
+            /** Provider */
+            provider: string;
+            /** Model */
+            model: string;
+            /**
+             * Stateless
+             * @default false
+             */
+            stateless: boolean;
+            /** Capabilities */
+            capabilities: string[];
+            /** Model Timeout Seconds */
+            model_timeout_seconds: number;
+            /** Available Providers */
+            available_providers: components["schemas"]["ModelProviderId"][];
+            /** Available Models */
+            available_models: {
+                [key: string]: string[];
+            };
+        };
+        /** ShiftGroupProposal */
+        ShiftGroupProposal: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "shift_group";
+            /** Title */
+            title: string;
+            /** Rationale */
+            rationale: string;
+            /** Moves */
+            moves: components["schemas"]["ScheduleMove"][];
+        };
+        /** SnapshotWrite */
+        SnapshotWrite: {
+            /** Expected Revision */
+            expected_revision: number;
+            /** Backup */
+            backup: {
+                [key: string]: unknown;
+            };
         };
         /**
          * SupervisionLevel
          * @enum {string}
          */
         SupervisionLevel: "gentle" | "standard" | "strict";
+        /** TaskStep */
+        TaskStep: {
+            /** Title */
+            title: string;
+            /** Estimated Minutes */
+            estimated_minutes: number;
+        };
         /** UserPreferences */
         UserPreferences: {
+            /** @default alice */
+            persona_id: components["schemas"]["PersonaId"];
             /** @default warm */
             expression_style: components["schemas"]["ExpressionStyle"];
             /** @default standard */
@@ -240,6 +979,337 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    register_api_v1_account_register_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Credentials"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    login_api_v1_account_login_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Credentials"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_api_v1_account_me_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: string;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    logout_api_v1_account_logout_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    devices_api_v1_account_devices_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    revoke_device_api_v1_account_devices__session_id__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                session_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: boolean;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    snapshot_api_v1_account_snapshot_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    write_snapshot_api_v1_account_snapshot_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnapshotWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_snapshot_api_v1_lan_sync_snapshot_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+    };
+    put_snapshot_api_v1_lan_sync_snapshot_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SnapshotWrite"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     health_api_v1_health_get: {
         parameters: {
             query?: never;
@@ -260,10 +1330,136 @@ export interface operations {
             };
         };
     };
-    assistant_respond_api_v1_assistant_respond_post: {
+    settings_info_api_v1_settings_get: {
         parameters: {
             query?: never;
             header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SettingsResponse"];
+                };
+            };
+        };
+    };
+    developer_info_api_v1_developer_info_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeveloperInfoResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    relay_models_api_v1_relay_models_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Alice-Relay-Key"?: string | null;
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RelayModelsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RelayModelsResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    suggest_note_title_api_v1_notes_suggest_title_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Alice-Relay-Key"?: string | null;
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NoteTitleRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NoteTitleResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    assistant_respond_api_v1_assistant_respond_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Alice-Relay-Key"?: string | null;
+                authorization?: string | null;
+            };
             path?: never;
             cookie?: never;
         };
@@ -280,6 +1476,78 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AssistantResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    conversation_respond_api_v1_conversation_respond_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Alice-Relay-Key"?: string | null;
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    analysis_respond_api_v1_analysis_respond_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                "X-Alice-Relay-Key"?: string | null;
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalysisRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalysisResponse"];
                 };
             };
             /** @description Validation Error */

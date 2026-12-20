@@ -9,10 +9,10 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['alice.svg'],
+      includeAssets: ['xiaojiyi.svg'],
       manifest: {
-        name: 'Alice',
-        short_name: 'Alice',
+        name: '小记忆',
+        short_name: '小记忆',
         description: '本地优先的个人执行助手',
         theme_color: '#f6f2ea',
         background_color: '#f6f2ea',
@@ -20,7 +20,7 @@ export default defineConfig({
         start_url: '/',
         icons: [
           {
-            src: '/alice.svg',
+            src: '/xiaojiyi.svg',
             sizes: 'any',
             type: 'image/svg+xml',
             purpose: 'any maskable',
@@ -29,7 +29,7 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
-        globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,woff2,png}'],
       },
     }),
   ],

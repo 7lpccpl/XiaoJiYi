@@ -1,6 +1,7 @@
 {
-  "name": "alice",
-  "version": "0.1.0",
+  "name": "xiaojiyi",
+  "displayName": "小记忆",
+  "version": "0.2.0",
   "private": true,
   "description": "本地优先、隐私友好、执行功能友好的个人 AI 助手",
   "license": "Apache-2.0",
@@ -21,10 +22,18 @@
     "test:api": "uv run --directory services/api pytest",
     "test:e2e": "pnpm --filter @alice/web test:e2e",
     "build": "pnpm --filter @alice/web build && uv run --directory services/api python -m compileall -q src",
-    "contracts:generate": "uv run --directory services/api python scripts/export_openapi.py ../../packages/contracts/openapi.json && pnpm --filter @alice/contracts generate",
-    "contracts:check": "pnpm contracts:generate && git diff --exit-code -- packages/contracts"
+    "build:android": "pnpm --filter @alice/web build && cap sync android",
+    "android:open": "cap open android",
+    "android:run": "cap run android",
+    "android:apk": "pnpm build:android && .\\android\\gradlew.bat -p android assembleDebug",
+    "android:apk:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-android.ps1",
+    "contracts:generate": "uv run --directory services/api python scripts/export_openapi.py ../../packages/contracts/openapi.json && uv run --directory services/api python scripts/export_mobile_relay.py && pnpm --filter @alice/contracts generate",
+    "contracts:check": "node scripts/check-contracts.mjs"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.5.3",
+    "@capacitor/cli": "^8.5.3",
+    "@capacitor/core": "^8.5.3",
     "concurrently": "^9.2.1"
   }
 }

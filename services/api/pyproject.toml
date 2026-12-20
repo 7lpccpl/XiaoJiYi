@@ -1,7 +1,7 @@
 [project]
 name = "alice-api"
-version = "0.1.0"
-description = "Alice stateless AI orchestration service"
+version = "0.2.0"
+description = "Alice AI, private accounts and sync service"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "fastapi>=0.116,<1",
@@ -29,7 +29,7 @@ build-backend = "hatchling.build"
 packages = ["src/alice_api"]
 
 [tool.pytest.ini_options]
-addopts = "-q"
+addopts = "-q --basetemp=.pytest-tmp"
 pythonpath = ["src"]
 testpaths = ["tests"]
 asyncio_mode = "auto"

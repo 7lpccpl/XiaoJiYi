@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CalendarBlock, ExecutionRecord, Task } from '../domain/types';
-import { calculateMetrics } from './metrics';
+import { calculateMetrics, deriveLocalObservation } from './metrics';
 
 const timestamp = '2026-07-17T02:00:00.000Z';
 const tasks: Task[] = [
@@ -32,6 +32,31 @@ describe('calculateMetrics', () => {
       averageStartDelayMinutes: 4,
       postponed: 1,
       averageEstimateErrorMinutes: 10,
+      missed: 0,
     });
+  });
+});
+
+describe('deriveLocalObservation', () => {
+  it('在没有执行记录时不会推断行为模式', () => {
+    const metrics = calculateMetrics([], [], []);
+    expect(deriveLocalObservation(metrics).title).toBe('先积累一些真实记录。');
+  });
+
+  it('只在足够的推迟证据下提示启动成本', () => {
+    const metrics = calculateMetrics(tasks, blocks, [
+      ...records,
+      { id: 'r4', taskId: 't2', blockId: 'b2', event: 'postponed', occurredAt: timestamp, metadata: { minutes: 10 } },
+    ]);
+    const observation = deriveLocalObservation(metrics);
+    expect(observation.title).toBe('启动成本可能比任务本身更值得关注。');
+    expect(observation.evidence).toContain('2 次推迟');
+  });
+
+  it('已完成与已错过同时存在时，不忽略错过的任务', () => {
+    const withMissed: CalendarBlock[] = [blocks[0], { ...blocks[1], status: 'missed' }];
+    const observation = deriveLocalObservation(calculateMetrics(tasks, withMissed, records));
+    expect(observation.title).toBe('有完成，也有没赶上的安排。');
+    expect(observation.evidence).toContain('错过 1 项');
   });
 });

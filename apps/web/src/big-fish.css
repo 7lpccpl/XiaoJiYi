@@ -1,0 +1,154 @@
+/* A persona skin, not a separate task system. All overrides are opt-in. */
+.big-fish-mode {
+  --ink: #1c2740;
+  --muted: #637088;
+  --line: #dfe5ee;
+  --paper: #fff;
+  --green: #63799f;
+  --green-dark: #293858;
+  --mint: #eaf0f7;
+  color: var(--ink);
+  font-family: Roboto, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+.big-fish-mode .main-content { background: #f8f9fc; }
+.big-fish-mode .sidebar { background: #edf0f6; border-color: var(--line); }
+.big-fish-mode .side-nav a, .big-fish-mode .bottom-nav a { color: var(--muted); }
+.big-fish-mode .side-nav a.active, .big-fish-mode .bottom-nav a.active { color: var(--green-dark); background: #e5ebf5; box-shadow: none; }
+.big-fish-mode .bottom-nav { background: #fff; border-color: var(--line); box-shadow: 0 5px 25px #2938580a; }
+.big-fish-mode .status-dot { background: #63799f; box-shadow: 0 0 0 4px #63799f15; }
+.big-fish-mode .eyebrow { color: var(--muted); }
+.big-fish-mode .page-header h1, .big-fish-mode .assistant-header h1,
+.big-fish-mode .analysis-lead h1, .big-fish-mode .analysis-dialog h2,
+.big-fish-mode .note-card strong { font-family: inherit; }
+.big-fish-mode .today-next-step, .big-fish-mode .analysis-lead { background: linear-gradient(145deg, #f9fbff, #edf1f8); border-color: var(--line); }
+.big-fish-mode .today-next-step::before { opacity: .08; background: #63799f; }
+.big-fish-mode .today-next-heading .eyebrow { color: var(--muted); }
+.big-fish-mode .today-next-main-actions .button.primary,
+.big-fish-mode .today-next-card .button.primary { background: var(--green-dark); box-shadow: none; }
+.big-fish-mode .daily-brief, .big-fish-mode .manual-status,
+.big-fish-mode .analysis-chat-line.assistant, .big-fish-mode .analysis-question-chips button { background: #eaf0f7; border-color: var(--line); color: var(--ink); }
+.big-fish-mode .today-overview { background: #293858; }
+.big-fish-mode .local-note, .big-fish-mode .manual-plan-form { border-color: var(--line); }
+.big-fish-mode .mobile-settings-nav button { border-color: var(--line); background: #fff; color: var(--muted); }
+.big-fish-mode .mobile-settings-nav button.active { background: var(--green-dark); color: #fff; }
+.big-fish-mode .manual-plan-form, .big-fish-mode .proposal-card { background: #fff; border-color: var(--line); box-shadow: 0 4px 20px #29385805; }
+.big-fish-mode .manual-title-field span, .big-fish-mode .manual-field-group > strong { color: var(--muted); }
+.big-fish-mode .manual-title-field input { background: #fff; border-color: var(--line); }
+.big-fish-mode .manual-choice-row > button, .big-fish-mode .manual-picker,
+.big-fish-mode .manual-repeat, .big-fish-mode .manual-duration,
+.big-fish-mode .manual-time-input { background: #f8f9fc; border-color: var(--line); color: var(--muted); }
+.big-fish-mode .manual-choice-row > button.active, .big-fish-mode .manual-picker.active,
+.big-fish-mode .manual-repeat.active { border-color: #899ab7; background: var(--mint); color: var(--ink); }
+.big-fish-mode .assistant-mode-switch { background: #eef1f7; border-color: var(--line); }
+.big-fish-mode .assistant-mode-switch button { color: var(--muted); }
+.big-fish-mode .assistant-mode-switch button.active { background: var(--green-dark); color: #fff; box-shadow: none; }
+.big-fish-mode .assistant-avatar { padding: 0; background: #e5ebf5; overflow: hidden; }
+.big-fish-mode .message-bubble { background: #fff; border-color: var(--line); color: var(--ink); }
+.big-fish-mode .message-row.user .message-bubble { background: #eaf0f7; border-color: #e0e7f2; color: var(--ink); }
+.big-fish-mode .message-row.assistant { display: flex; align-items: flex-start; gap: 9px; }
+.big-fish-mode .message-row.assistant > .message-bubble { min-width: 0; }
+.big-fish-mode .composer { background: #fff; border-color: var(--line); box-shadow: 0 4px 24px #2938580b; }
+.big-fish-mode .composer textarea::placeholder { color: #7b869b; }
+.big-fish-mode .send-button { background: var(--green-dark); }
+.big-fish-mode .suggestion-list button, .big-fish-mode .mobile-add-trigger,
+.big-fish-mode .manual-new-trigger { color: var(--green-dark); border-color: var(--line); background: #f0f3f9; }
+.big-fish-mode .proposal-icon { background: var(--mint); color: var(--green-dark); }
+.big-fish-mode .proposal-actions .button { border-color: var(--line); color: var(--ink); background: #fff; }
+.big-fish-mode .proposal-actions .button:first-child { color: #fff; background: var(--green-dark); border-color: var(--green-dark); }
+.big-fish-mode .proposal-actions { clear: both; }
+.big-fish-mode .mobile-proposal-details, .big-fish-mode .proposal-content > .inline-error { clear: both; }
+.big-fish-mode .note-card:hover { background: #f0f3f9; }
+.big-fish-mode .app-dialog-panel { color: var(--ink); background: #f8f9fc; border-color: var(--line); }
+.big-fish-mode .app-dialog-close, .big-fish-mode .mobile-round-button { color: var(--green-dark); background: #eaf0f7; border-color: var(--line); }
+
+/* Original character files stay intact, including transparency. */
+.big-fish-avatar { position: relative; display: inline-block; width: 44px; height: 44px; flex: 0 0 auto; overflow: hidden; border-radius: 50%; background: #e4eaf5; }
+.big-fish-avatar img { display: block; width: 180%; height: 180%; max-width: none; object-fit: contain; transform: translate(-22%, -2%); }
+.assistant-avatar > .big-fish-avatar { width: 100%; height: 100%; border-radius: inherit; }
+.big-fish-message-avatar { width: 30px; height: 30px; }
+.big-fish-choice-art { display: block; width: 56px; height: 56px; max-width: none; object-fit: contain; }
+.persona-avatar.persona-whale_girl:has(.big-fish-choice-art) { width: 56px; height: 56px; flex: 0 0 56px; border-radius: 14px; background: #eaf0f7; }
+.big-fish-companion { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 12px; min-width: 0; height: 116px; padding: 8px 14px 8px 20px; border: 1px solid #e4e9f2; border-radius: 20px; background: #eef2f8; }
+.big-fish-companion > div { min-width: 0; }
+.big-fish-companion span { color: #657796; font-size: 12px; font-weight: 650; letter-spacing: .06em; }
+.big-fish-companion p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 7px 0 0; color: #293858; font-size: 16px; font-weight: 550; line-height: 1.6; }
+.big-fish-companion > img { display: block; width: 100%; height: 100px; object-fit: contain; pointer-events: none; }
+.big-fish-welcome-art { display: block; width: 140px; height: 140px; object-fit: contain; margin: 0 auto 12px; }
+.big-fish-proposal-art { float: right; display: block; width: 100px; height: 110px; margin: 0 0 12px 12px; object-fit: contain; pointer-events: none; }
+.big-fish-reminder-art { float: right; width: 90px; height: 100px; margin-left: 12px; object-fit: contain; }
+.big-fish-mode .reminder-dialog .proposal-actions { clear: both; }
+.big-fish-focus-art { position: absolute; right: -20px; bottom: -22px; width: 104px; height: 104px; object-fit: contain; pointer-events: none; }
+.big-fish-desktop-focus-art { width: 150px; height: 150px; object-fit: contain; justify-self: center; }
+
+@media (max-width: 720px) {
+  .android-app.big-fish-mode .main-content { background: #f8f9fc; }
+  .android-app.big-fish-mode .today-task-tabs > button { border-color: var(--line); color: var(--muted); }
+  .android-app.big-fish-mode .today-task-tabs > button[aria-selected="true"] { border-color: #293858; color: #fff; background: #293858; }
+  .android-app.big-fish-mode .today-mobile-group > h2, .android-app.big-fish-mode .today-mobile-task-main > strong,
+  .android-app.big-fish-mode .today-page-header h1, .android-app.big-fish-mode .mobile-focus-header h1,
+  .android-app.big-fish-mode .mobile-focus-task h2 { color: var(--ink); }
+  .android-app.big-fish-mode .today-page-header .eyebrow, .android-app.big-fish-mode .today-mobile-task-time,
+  .android-app.big-fish-mode .today-mobile-group h2 small { color: var(--muted); }
+  .android-app.big-fish-mode .today-add-button { border: 1px solid #63799f; background: transparent; }
+  .android-app.big-fish-mode .today-mobile-date { color: var(--ink); }
+  .android-app.big-fish-mode .today-mobile-date:focus-within { outline: none; border-radius: 0; background: transparent; }
+  .android-app.big-fish-mode .today-mobile-date:has(input:focus-visible) { text-decoration: underline; text-decoration-color: #63799f; text-underline-offset: 6px; }
+  .android-app.big-fish-mode .today-return-button { color: var(--muted); }
+  .android-app.big-fish-mode .today-mobile-task { background: #fff; border-color: var(--line); box-shadow: none; }
+  .android-app.big-fish-mode .today-mobile-task::before { background: #98aac6; }
+  .android-app.big-fish-mode .today-mobile-task-start { background: #eaf0f7; color: #293858; }
+  .android-app.big-fish-mode .today-mobile-task.status-missed::before { background: #c4a375; }
+  .android-app.big-fish-mode .today-mobile-done { background: #eaf0f7; color: #63799f; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured) { grid-template-columns: 1fr; align-content: start; height: 148px; min-height: 148px; padding: 18px 20px; border-color: #263450; background: #263450; box-shadow: 0 5px 20px #2938580c; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured)::before { inset: -68px -48px auto auto; width: 184px; height: 184px; background: radial-gradient(circle, transparent 0 41px, #c6d3ec23 42px 43px, transparent 44px 62px, #c6d3ec18 63px 64px, transparent 65px 83px, #c6d3ec12 84px 85px, transparent 86px); pointer-events: none; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured) .today-mobile-task-main { align-content: start; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured) .today-mobile-task-main > strong { display: block; max-height: 28px; padding-right: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 22px; line-height: 28px; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured) .today-mobile-task-time { color: #d1dbee; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured) .today-mobile-task-side { position: absolute; right: 16px; bottom: 12px; }
+  .android-app.big-fish-mode .today-mobile-task:is(.status-in_progress, .is-featured) .today-mobile-task-start { width: auto; min-width: 112px; height: 44px; padding: 0 13px; border-radius: 99px; background: #f4f6fc; color: #293858; }
+  .android-app.big-fish-mode .today-mobile-empty { min-height: 150px; color: var(--muted); }
+  .android-app.big-fish-mode .today-mobile-empty > svg { color: #899ab6; }
+  .android-app.big-fish-mode .mobile-focus-clock { color: #293858; margin-bottom: 20px; }
+  .android-app.big-fish-mode .mobile-focus-track { stroke: #d6deeb; }
+  .android-app.big-fish-mode .mobile-focus-arc { stroke: #63799f; }
+  .android-app.big-fish-mode .mobile-focus-tip { fill: #63799f; stroke: #f8f9fc; }
+  .android-app.big-fish-mode .mobile-focus-clock span, .android-app.big-fish-mode .mobile-focus-task p { color: var(--muted); }
+  .android-app.big-fish-mode .mobile-focus-actions .button.primary { border-color: #293858; background: #293858; color: #fff; }
+  .android-app.big-fish-mode .mobile-focus-actions .button.ghost { color: var(--muted); }
+  .big-fish-mode .big-fish-companion { height: 108px; grid-template-columns: minmax(0, 1fr) 96px; gap: 6px; padding: 7px 10px 7px 16px; border-radius: 18px; }
+  .big-fish-mode .big-fish-companion > img { height: 94px; }
+  .big-fish-mode .big-fish-companion p { font-size: 15px; }
+  .big-fish-mode .welcome-message { padding-top: 12px; }
+  .big-fish-mode .big-fish-welcome-art { width: 120px; height: 120px; }
+  .big-fish-mode .big-fish-proposal-art { width: 82px; height: 94px; margin-left: 8px; }
+  .big-fish-mode .proposal-content > .eyebrow { display: block; margin-bottom: 7px; letter-spacing: .05em; }
+  .big-fish-mode .proposal-time { line-height: 1.7; }
+  .big-fish-mode .proposal-time .proposal-date, .big-fish-mode .proposal-time .proposal-hours { display: block; white-space: nowrap; }
+  .big-fish-mode .proposal-time-separator { display: none; }
+  .big-fish-mode .composer { width: auto; }
+  .android-app.big-fish-mode .welcome-message { border-color: var(--line); background: linear-gradient(145deg, #f0f3fa, #fff); }
+  .android-app.big-fish-mode .proposal-card { grid-template-columns: minmax(0, 1fr); gap: 0; background: #fff; border-color: var(--line); }
+  .big-fish-mode .message-row { max-width: 100%; }
+  .big-fish-mode .message-row.user { max-width: 90%; }
+  .big-fish-mode .assistant-header .assistant-avatar { width: 42px; height: 42px; border-radius: 50%; }
+  .big-fish-mode .assistant-header h1 { white-space: nowrap; }
+  .big-fish-mode .assistant-mode-switch button { min-height: 40px; }
+}
+
+@media (max-width: 720px) and (max-height: 700px) {
+  .android-app.big-fish-mode .mobile-focus-page { gap: 12px; }
+  .android-app.big-fish-mode .mobile-focus-content { gap: 16px; padding-top: 12px; }
+  .android-app.big-fish-mode .mobile-focus-clock { width: min(66vw, 240px, 34dvh); margin-bottom: 18px; }
+  .android-app.big-fish-mode .mobile-focus-task h2 { margin-bottom: 8px; font-size: 26px; line-height: 32px; }
+  .android-app.big-fish-mode .mobile-focus-actions { gap: 4px; }
+  .android-app.big-fish-mode .mobile-focus-actions .button.ghost { min-height: 44px; }
+  .android-app.big-fish-mode .big-fish-focus-art { width: 80px; height: 80px; right: -10px; bottom: -14px; }
+}
+
+@media (max-width: 360px) {
+  .big-fish-mode .big-fish-companion { grid-template-columns: minmax(0, 1fr) 82px; }
+  .big-fish-mode .big-fish-companion p { font-size: 14px; }
+  .big-fish-mode .big-fish-proposal-art { width: 64px; height: 84px; }
+  .big-fish-focus-art { right: -12px; width: 88px; height: 88px; }
+  .big-fish-mode .assistant-header h1 { font-size: 20px; }
+}

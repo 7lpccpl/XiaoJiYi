@@ -5,6 +5,7 @@ import { registerSW } from 'virtual:pwa-register';
 
 import { App } from './App';
 import './index.css';
+import './big-fish.css';
 
 registerSW({ immediate: true });
 

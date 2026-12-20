@@ -1,0 +1,52 @@
+name: alice
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.api
+    environment:
+      ALICE_MODEL_PROVIDER: ${ALICE_MODEL_PROVIDER:-mock}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:4b}
+      MODEL_TIMEOUT_SECONDS: ${MODEL_TIMEOUT_SECONDS:-30}
+      ALICE_CORS_ORIGINS: ${ALICE_CORS_ORIGINS:-http://localhost,https://localhost,capacitor://localhost}
+      ALICE_CLOUD_DB_PATH: /data/alice.sqlite3
+      ALICE_REQUIRE_ACCOUNT: "true"
+    expose:
+      - "8000"
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - alice_data:/data
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    environment:
+      ALICE_SITE_ADDRESS: ${ALICE_SITE_ADDRESS:-:80}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    restart: unless-stopped
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  alice_data:
+  caddy_data:
+  caddy_config:
